@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Play Hub - Colección de Juegos</title>
+    <!-- Mediapipe Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    
+    <div id="hub-screen" class="hub-layout screen-active">
+      <header class="hub-header">
+        <h1>Centro de Juegos IA</h1>
+        <p>Tus manos son el control. Explora la colección Premium hiper-fluida.</p>
+      </header>
+
+      <div class="games-grid">
+        <!-- Juegos Implementados y Optimizados -->
+        <button class="game-card" onclick="startGame('FLAPPY')">
+          <div class="card-icon">🐦</div>
+          <h3>Flappy Hand</h3>
+          <p>Esquiva las tuberías con estilo. Pellizca firme para aletear y sobrevivir.</p>
+          <span class="badge">1 Jugador</span>
+        </button>
+
+        <button class="game-card" onclick="startGame('PONG')">
+          <div class="card-icon">🏓</div>
+          <h3>Neon Pong</h3>
+          <p>Clásico reimaginado. Compite subiendo o bajando tu mano frente a un amigo.</p>
+          <span class="badge blue">2 Jugadores</span>
+        </button>
+
+        <button class="game-card" onclick="startGame('SNAKE')">
+          <div class="card-icon">🐍</div>
+          <h3>El Gusanito (Snake)</h3>
+          <p>La clásica Serpiente controlada con las flechas del teclado. ¡Rompe tu récord!</p>
+          <span class="badge yellow">TECLADO</span>
+        </button>
+
+        <button class="game-card" onclick="startGame('BASKET')">
+          <div class="card-icon">🍎</div>
+          <h3>Cosecha Ámbar</h3>
+          <p>Mueve tu canasta horizontalmente. Atrapa todo lo jugoso mientras cae.</p>
+          <span class="badge">1 Jugador</span>
+        </button>
+
+        <button class="game-card" onclick="startGame('DRAW')">
+          <div class="card-icon">🎨</div>
+          <h3>Pizarra Estelar</h3>
+          <p>Dibujos neón suaves con el movimiento de tu índice. Pellizca para borrar todo.</p>
+          <span class="badge">1 Jugador</span>
+        </button>
+
+        <button class="game-card" onclick="startGame('SPACE')">
+          <div class="card-icon">🚀</div>
+          <h3>Batalla Cósmica</h3>
+          <p>Control de movimiento libre izquierdo/derecho, dispara lasers a los meteoritos.</p>
+          <span class="badge">1 Jugador</span>
+        </button>
+
+        <button class="game-card" onclick="startGame('DEFENDER')">
+          <div class="card-icon">🛡️</div>
+          <h3>Defender</h3>
+          <p>Mueve el escudo con tu mano. Bloquea enemigos, atrapa vida y sobrevive al aumento de nivel.</p>
+          <span class="badge blue">¡NUEVO!</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PANTALLA DE JUEGO -->
+    <div id="game-screen" class="game-layout screen-hidden">
+      <div class="top-nav">
+        <button id="btn-back" class="btn-back" onclick="stopGame()">← Regresar al Hub</button>
+        <h2 id="current-game-title">Juego</h2>
+      </div>
+      
+      <div class="game-content-row">
+        <!-- SIDEBAR DE CONTROLES E INSTRUCCIONES -->
+        <div class="game-sidebar">
+          <div class="sidebar-section">
+            <h3>⚙️ Ajustes en Vivo</h3>
+            <div class="settings-group">
+              <label>Sensibilidad de Mano (x<span id="lbl-sens">1.0</span>)</label>
+              <input type="range" id="param-sensitivity" min="0.5" max="3.0" step="0.1" value="1.0">
+            </div>
+            <div class="settings-group">
+              <label>Velocidad del Juego (x<span id="lbl-speed">1.0</span>)</label>
+              <input type="range" id="param-speed" min="0.5" max="2.0" step="0.1" value="1.0">
+            </div>
+          </div>
+          
+          <div class="sidebar-section">
+            <h3>🎮 Instrucciones</h3>
+            <div id="game-instructions" class="instructions-box">
+              Selecciona un juego para ver los controles.
+            </div>
+          </div>
+        </div>
+
+        <!-- CANVAS -->
+        <div class="canvas-wrapper">
+          <canvas id="gameCanvas"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- WIDGET FLOTANTE DE LA CÁMARA MENOS INTRUSIVO -->
+    <div class="floating-camera-widget">
+      <div class="camera-status" id="camera-status">Iniciando Redes Neuronales...</div>
+      <video id="input_video" autoplay playsinline></video>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+    <script>
+        window.startGame = function(game) { document.dispatchEvent(new CustomEvent('START_GAME', {detail: game})); }
+        window.stopGame = function() { document.dispatchEvent(new Event('STOP_GAME')); }
+    </script>
+  </body>
+</html>
